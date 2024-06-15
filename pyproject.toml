@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ingestion-framework"
+version = "1.4.2"
+description = "PySpark-based ingestion library for batch and streaming data sources"
+requires-python = ">=3.10"
+license = {text = "Proprietary"}
+authors = [
+    {name = "NovaPipeline Engineering", email = "team@novapipeline.tech"}
+]
+
+dependencies = [
+    "pyspark>=3.5.0",
+    "delta-spark>=3.1.0",
+    "pyyaml>=6.0",
+    "pydantic>=2.0",
+    "great-expectations>=0.18.0",
+    "confluent-kafka>=2.3.0",
+    "azure-identity>=1.15.0",
+    "azure-storage-file-datalake>=12.14.0",
+    "structlog>=23.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "pytest-spark>=0.6",
+    "ruff>=0.3.0",
+    "mypy>=1.8",
+    "pre-commit>=3.6",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=src/ingestion_framework --cov-report=term-missing"
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_return_any = true
