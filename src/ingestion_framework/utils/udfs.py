@@ -58,3 +58,13 @@ def clean_column_names(col_name: str) -> str:
     # Convert camelCase to snake_case
     cleaned = re.sub(r"([a-z])([A-Z])", r"\1_\2", cleaned)
     return cleaned.lower()
+
+
+def validate_date_range(col: Column, min_date: str = "2000-01-01", max_date: str = "2030-12-31") -> Column:
+    """Validate that date values fall within an acceptable range."""
+    return (
+        F.when(
+            (F.col(col._jc.toString()) >= F.lit(min_date)) & (F.col(col._jc.toString()) <= F.lit(max_date)),
+            col,
+        ).otherwise(F.lit(None))
+    )
