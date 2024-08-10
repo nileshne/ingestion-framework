@@ -57,7 +57,7 @@ class IngestionConfig:
     target: TargetConfig = field(default_factory=TargetConfig)
     quality: QualityConfig = field(default_factory=QualityConfig)
     batch_size: Optional[int] = None
-    max_retries: int = 3
+    max_retries: int = 5
     retry_delay_seconds: int = 60
     watermark_column: Optional[str] = None
     watermark_delay: str = "10 minutes"
