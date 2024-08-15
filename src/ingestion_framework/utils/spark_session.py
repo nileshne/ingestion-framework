@@ -41,7 +41,7 @@ def get_spark_session(
     # Performance defaults
     builder = builder.config("spark.sql.adaptive.enabled", "true")
     builder = builder.config("spark.sql.adaptive.coalescePartitions.enabled", "true")
-    builder = builder.config("spark.sql.shuffle.partitions", "auto")
+    builder = builder.config("spark.sql.shuffle.partitions", "200")
 
     if warehouse_path:
         builder = builder.config("spark.sql.warehouse.dir", warehouse_path)
