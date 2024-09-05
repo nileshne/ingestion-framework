@@ -55,6 +55,10 @@ class BaseConnector(ABC):
 
         record_count = df.count()
         self.metrics.record_written(record_count)
+        # Unpersist cached DataFrames to prevent memory leaks on shared clusters.
+        # Without this, repeated ingestion runs on interactive clusters accumulate
+        # cached plans and cause OOM after ~15 sequential jobs (NPT-201).
+        df.unpersist()
 
         self.logger.info(
             "write_completed",
