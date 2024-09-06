@@ -37,7 +37,7 @@ class KafkaStreamConnector:
         consumer_group: str = "ingestion-framework",
         value_schema: Optional[StructType] = None,
         starting_offsets: str = "latest",
-        max_offsets_per_trigger: int = 100000,
+        max_offsets_per_trigger: int = 50000,
         checkpoint_location: Optional[str] = None,
     ) -> None:
         self.config = config
@@ -69,6 +69,7 @@ class KafkaStreamConnector:
             .option("maxOffsetsPerTrigger", self._max_offsets_per_trigger)
             .option("kafka.group.id", self._consumer_group)
             .option("failOnDataLoss", "false")
+            .option("minPartitions", "4")
             .load()
         )
 
